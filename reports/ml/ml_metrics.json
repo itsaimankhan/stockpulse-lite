@@ -1,0 +1,25 @@
+{
+  "split_strategy": "chronological_last_3_periods_test",
+  "train_rows": 98320,
+  "test_rows": 14748,
+  "test_periods": [
+    "2011-09",
+    "2011-10",
+    "2011-11"
+  ],
+  "naive_baseline_lag1": {
+    "mae": 177.42226078112284,
+    "rmse": 1550.4450891921197,
+    "r2": 0.10539327064659432
+  },
+  "linear_regression": {
+    "mae": 232.69207654664703,
+    "rmse": 1541.6985986261163,
+    "r2": 0.11545824980459729
+  },
+  "limitations": [
+    "Linear Regression can underfit sharp Q4 holiday spikes and negative/zero-clipped forecasts.",
+    "Trained on product-month revenue only; excludes COGS, stock-on-hand, and profit.",
+    "Historical transactions do not guarantee future demand."
+  ]
+}
