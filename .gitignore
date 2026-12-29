@@ -1,0 +1,21 @@
+# Environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & local overrides
+.env
+.env.*
+!.env.example
+
+# Raw & large generated data
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.parquet
+reports/*.png
+
+# Vector indexes & build artifacts
+*.faiss
+frontend/node_modules/
+frontend/dist/

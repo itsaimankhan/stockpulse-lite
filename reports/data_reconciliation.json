@@ -1,0 +1,22 @@
+{
+  "source_file": "data\\raw\\online_retail_II.csv",
+  "raw_rows": 1067371,
+  "exact_duplicates_removed": 34335,
+  "deduped_rows": 1033036,
+  "invalid_or_missing_date_rows": 0,
+  "cancellation_or_return_rows": 22497,
+  "c_prefix_invoices_in_dedup": 19104,
+  "non_positive_quantity_non_return_rows": 0,
+  "non_positive_price_non_return_rows": 2626,
+  "missing_description_in_dedup": 4275,
+  "clean_sales_rows": 1007913,
+  "clean_sales_missing_customer_id": 228488,
+  "clean_sales_total_revenue": 20476260.447999995,
+  "returns_gross_value": -1462050.61,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "unique_invoices": 40077,
+  "unique_products": 4916,
+  "unique_customers_known": 5878,
+  "unique_countries": 43
+}
