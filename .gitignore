@@ -18,4 +18,4 @@ reports/*.png
 # Vector indexes & build artifacts
 *.faiss
 frontend/node_modules/
-frontend/dist/
+frontend/dist/.venv_py37_backup/
