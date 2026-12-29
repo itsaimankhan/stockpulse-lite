@@ -19,3 +19,4 @@ reports/*.png
 *.faiss
 frontend/node_modules/
 frontend/dist/.venv_py37_backup/
+data/faiss_index/
