@@ -1,0 +1,9 @@
+.git
+.venv_py37_backup
+.venv
+venv
+__pycache__
+*.pyc
+frontend/node_modules
+frontend/dist
+notebooks
