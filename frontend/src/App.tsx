@@ -11,7 +11,7 @@ import {
   YAxis,
 } from "recharts";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 type Kpis = {
   revenue: number;
@@ -66,7 +66,7 @@ export function App() {
           setEndMonth(ms[ms.length - 1]);
         }
       })
-      .catch(() => setError("Could not reach FastAPI at http://127.0.0.1:8000"));
+      .catch(() => setError(`Could not reach FastAPI at ${API}`));
 
     fetch(`${API}/predict/summary`)
       .then((r) => (r.ok ? r.json() : null))
@@ -203,44 +203,44 @@ export function App() {
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24, alignItems: "start" }}>
-  <div>
-    <h3>Top Products</h3>
-    <div style={{ maxHeight: 360, overflowY: "auto", border: "1px solid #e2e8f0", borderRadius: 8 }}>
-      <table border={1} cellPadding={6} width="100%">
-        <thead><tr><th>SKU</th><th>Description</th><th>Revenue</th><th>Orders</th></tr></thead>
-        <tbody>
-          {topProducts.map((p) => (
-            <tr key={p.stockcode}>
-              <td>{p.stockcode}</td>
-              <td>{p.description}</td>
-              <td>{p.revenue.toLocaleString()}</td>
-              <td>{p.orders}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
+        <div>
+          <h3>Top Products</h3>
+          <div style={{ maxHeight: 360, overflowY: "auto", border: "1px solid #e2e8f0", borderRadius: 8 }}>
+            <table border={1} cellPadding={6} width="100%">
+              <thead><tr><th>SKU</th><th>Description</th><th>Revenue</th><th>Orders</th></tr></thead>
+              <tbody>
+                {topProducts.map((p) => (
+                  <tr key={p.stockcode}>
+                    <td>{p.stockcode}</td>
+                    <td>{p.description}</td>
+                    <td>{p.revenue.toLocaleString()}</td>
+                    <td>{p.orders}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-  <div>
-    <h3>Slow-Mover Watchlist (Repeat Orders)</h3>
-    <div style={{ maxHeight: 360, overflowY: "auto", border: "1px solid #e2e8f0", borderRadius: 8 }}>
-      <table border={1} cellPadding={6} width="100%">
-        <thead><tr><th>SKU</th><th>Description</th><th>Revenue</th><th>Orders</th></tr></thead>
-        <tbody>
-          {watchlist.map((p) => (
-            <tr key={p.stockcode}>
-              <td>{p.stockcode}</td>
-              <td>{p.description}</td>
-              <td>{p.revenue.toLocaleString()}</td>
-              <td>{p.orders}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+        <div>
+          <h3>Slow-Mover Watchlist (Repeat Orders)</h3>
+          <div style={{ maxHeight: 360, overflowY: "auto", border: "1px solid #e2e8f0", borderRadius: 8 }}>
+            <table border={1} cellPadding={6} width="100%">
+              <thead><tr><th>SKU</th><th>Description</th><th>Revenue</th><th>Orders</th></tr></thead>
+              <tbody>
+                {watchlist.map((p) => (
+                  <tr key={p.stockcode}>
+                    <td>{p.stockcode}</td>
+                    <td>{p.description}</td>
+                    <td>{p.revenue.toLocaleString()}</td>
+                    <td>{p.orders}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
         <div>
