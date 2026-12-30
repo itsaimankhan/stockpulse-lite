@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -19,17 +20,25 @@ if str(ROOT) not in sys.path:
 
 from src.rag.assistant_graph import ask, build_index, INDEX_DIR  # noqa: E402
 
-CLEAN_PARQUET = ROOT / "data/processed/retail_clean.parquet"
+CLEAN_PARQUET = Path(os.getenv("CLEAN_DATA_PATH") or (ROOT / "data/processed/retail_clean.parquet"))
 RETURNS_PARQUET = ROOT / "data/processed/retail_returns.parquet"
 ML_METRICS_JSON = ROOT / "reports/ml/ml_metrics.json"
 EDA_SUMMARY_MD = ROOT / "reports/eda_summary.md"
+
+raw_origins = (
+    os.getenv("CORS_ORIGINS")
+    or os.getenv("ALLOWED_ORIGINS")
+    or "http://localhost:5173"
+)
+allow_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+allow_all_origins = allow_origins == ["*"]
 
 app = FastAPI(title="StockPulse Lite API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=allow_origins,
+    allow_credentials=not allow_all_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
